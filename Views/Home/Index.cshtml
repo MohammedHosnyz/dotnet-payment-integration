@@ -1,0 +1,122 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<section class="stripe-mesh-hero">
+    <div class="stripe-container">
+        <div class="row align-items-center gy-5">
+            <div class="col-lg-6">
+                <span class="stripe-pill-tag mb-4">Developer Learning Platform</span>
+                <h1 class="stripe-display-xxl mb-4">
+                    Build modern .NET backends with clarity
+                </h1>
+                <p class="stripe-lead mb-4">
+                    Structured, hands-on courses in ASP.NET Core MVC, C#, and SQL—complete with instant hosted checkout powered by Kashier.
+                </p>
+                <div class="d-flex flex-wrap align-items-center gap-3">
+                    <a class="btn-stripe-primary" asp-controller="Courses" asp-action="Index">
+                        Explore Courses
+                    </a>
+                    <a class="btn-stripe-secondary" asp-controller="Home" asp-action="Privacy">
+                        Platform Details
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="stripe-dashboard-mockup">
+                    <div class="stripe-mockup-header">
+                        <div class="stripe-mockup-dots" aria-hidden="true">
+                            <span style="background-color: var(--color-ruby);"></span>
+                            <span style="background-color: var(--color-canvas-cream);"></span>
+                            <span style="background-color: var(--color-primary-soft);"></span>
+                        </div>
+                        <span class="tnum">myfirstmvc.local / checkout</span>
+                    </div>
+                    <div class="stripe-mockup-body">
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <div>
+                                <div class="stripe-muted" style="font-size: var(--text-caption);">Active Catalog</div>
+                                <div class="stripe-heading-lg mb-0">Engineering Tracks</div>
+                            </div>
+                            <span class="stripe-pill-tag">3 Courses</span>
+                        </div>
+
+                        <div class="stripe-mockup-row">
+                            <div>
+                                <div class="fw-normal">ASP.NET Core Fundamentals</div>
+                                <div class="stripe-muted" style="font-size: var(--text-caption);">Backend architecture &amp; MVC</div>
+                            </div>
+                            <div class="tnum fw-normal">100.00 EGP</div>
+                        </div>
+
+                        <div class="stripe-mockup-row">
+                            <div>
+                                <div class="fw-normal">C# Programming</div>
+                                <div class="stripe-muted" style="font-size: var(--text-caption);">Language foundations &amp; OOP</div>
+                            </div>
+                            <div class="tnum fw-normal">150.00 EGP</div>
+                        </div>
+
+                        <div class="stripe-mockup-row">
+                            <div>
+                                <div class="fw-normal">SQL for Developers</div>
+                                <div class="stripe-muted" style="font-size: var(--text-caption);">Relational modeling &amp; queries</div>
+                            </div>
+                            <div class="tnum fw-normal">200.00 EGP</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="stripe-band-soft">
+    <div class="stripe-container">
+        <div class="row mb-5">
+            <div class="col-lg-7">
+                <span class="stripe-pill-tag mb-3">Why MyFirstMVC</span>
+                <h2 class="stripe-display-lg mb-3">Designed for focused, practical progress</h2>
+                <p class="stripe-lead mb-0">
+                    Every course pairs clean architectural patterns with real-world checkout flows.
+                </p>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="stripe-card h-100">
+                    <span class="stripe-pill-tag mb-3">01 · Curriculum</span>
+                    <h3 class="stripe-heading-lg mb-2">Production Patterns</h3>
+                    <p class="stripe-muted mb-0">
+                        Learn clean ASP.NET Core MVC separation across controllers, services, and Razor views.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="stripe-card h-100">
+                    <span class="stripe-pill-tag mb-3">02 · Checkout</span>
+                    <h3 class="stripe-heading-lg mb-2">Server-Authoritative</h3>
+                    <p class="stripe-muted mb-0">
+                        Course pricing and unique order IDs are resolved strictly on the backend before redirecting to Kashier.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="stripe-card-cream h-100">
+                    <span class="stripe-pill-tag mb-3">03 · Ready Now</span>
+                    <h3 class="stripe-heading-lg mb-2">Start Learning Today</h3>
+                    <p class="mb-4" style="color: var(--color-ink-secondary);">
+                        Pick a track from the catalog and test the full hosted checkout experience.
+                    </p>
+                    <a class="btn-stripe-primary btn-stripe-sm" asp-controller="Courses" asp-action="Index">
+                        View Catalog
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

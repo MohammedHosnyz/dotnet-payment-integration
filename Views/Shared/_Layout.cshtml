@@ -1,0 +1,90 @@
+@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - MyFirstMVC</title>
+    <script type="importmap"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/design-tokens.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/MyFirstMVC.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="stripe-navbar">
+        <nav class="navbar navbar-expand-md py-0">
+            <div class="stripe-container w-100 d-flex flex-wrap align-items-center justify-content-between">
+                <a class="stripe-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    <span class="stripe-brand-mark" aria-hidden="true">M</span>
+                    <span>MyFirstMVC</span>
+                </a>
+
+                <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse justify-content-between mt-3 mt-md-0 ms-md-4" id="mainNavbar">
+                    <ul class="navbar-nav gap-1">
+                        <li class="nav-item">
+                            <a class="nav-link stripe-nav-link @(currentController == "Home" && currentAction == "Index" ? "active" : "")"
+                               asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link stripe-nav-link @(currentController == "Courses" ? "active" : "")"
+                               asp-area="" asp-controller="Courses" asp-action="Index">Courses</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link stripe-nav-link @(currentController == "Home" && currentAction == "Privacy" ? "active" : "")"
+                               asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                        </li>
+                    </ul>
+
+                    <div class="mt-3 mt-md-0">
+                        <a class="btn-stripe-primary btn-stripe-sm" asp-area="" asp-controller="Courses" asp-action="Index">
+                            Browse Courses
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <footer class="stripe-footer">
+        <div class="stripe-container">
+            <div class="row gy-4 align-items-center justify-content-between">
+                <div class="col-md-6">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <span class="stripe-brand-mark" aria-hidden="true">M</span>
+                        <span class="fw-medium" style="color: var(--color-ink);">MyFirstMVC</span>
+                    </div>
+                    <p class="mb-0">Practical .NET &amp; backend engineering courses with Kashier test checkout.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <div class="d-inline-flex flex-wrap gap-4 mb-2">
+                        <a asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                        <a asp-area="" asp-controller="Courses" asp-action="Index">Courses</a>
+                        <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                    </div>
+                    <div>&copy; 2026 MyFirstMVC. All rights reserved.</div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

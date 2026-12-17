@@ -1,0 +1,19 @@
+# Build output
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Local development settings
+appsettings.Development.json
+
+# Environment and secrets
+.env
+.env.*
+
+# IDE
+.idea/
+.vscode/

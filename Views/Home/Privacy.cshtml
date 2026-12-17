@@ -1,0 +1,25 @@
+@{
+    ViewData["Title"] = "Privacy Policy";
+}
+
+<section class="stripe-subhero">
+    <div class="stripe-container">
+        <span class="stripe-pill-tag mb-3">Legal &amp; Security</span>
+        <h1 class="stripe-display-xl mb-2">@ViewData["Title"]</h1>
+        <p class="stripe-lead mb-0">How MyFirstMVC handles course enrollment and payment redirects.</p>
+    </div>
+</section>
+
+<section class="stripe-band-white">
+    <div class="stripe-container">
+        <div class="stripe-card">
+            <h2 class="stripe-heading-lg mb-3">Payment &amp; Data Handling</h2>
+            <p class="stripe-muted mb-3">
+                All course prices are resolved on the server before creating a checkout session. Card and wallet details are entered directly on Kashier's hosted checkout page and are never stored by this application.
+            </p>
+            <a class="btn-stripe-secondary btn-stripe-sm" asp-controller="Courses" asp-action="Index">
+                Back to Courses
+            </a>
+        </div>
+    </div>
+</section>

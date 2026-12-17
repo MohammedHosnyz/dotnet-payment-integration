@@ -1,0 +1,77 @@
+@model IReadOnlyList<MyFirstMVC.Models.Course>
+
+@{
+    ViewData["Title"] = "Available Courses";
+}
+
+<section class="stripe-subhero">
+    <div class="stripe-container">
+        <div class="row align-items-end gy-3">
+            <div class="col-lg-8">
+                <span class="stripe-pill-tag mb-3">Course Catalog</span>
+                <h1 class="stripe-display-xl mb-2">Available Courses</h1>
+                <p class="stripe-lead mb-0">
+                    Select a course below to start a secure Kashier test checkout session.
+                </p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <span class="stripe-muted tnum" style="font-size: var(--text-caption);">
+                    @Model.Count courses available · Prices in EGP
+                </span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="stripe-band-white">
+    <div class="stripe-container">
+        @if (TempData["PaymentError"] is string paymentError)
+        {
+            <div class="stripe-alert-error mb-4" role="alert">
+                <div class="fw-medium mb-1">Unable to start checkout</div>
+                <div class="stripe-muted" style="font-size: var(--text-body-tabular);">@paymentError</div>
+            </div>
+        }
+
+        <div class="row g-4">
+            @foreach (var course in Model)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="stripe-card h-100 d-flex flex-column">
+                        <div class="d-flex align-items-start justify-content-between mb-3">
+                            <img src="@course.ImageUrl"
+                                 alt="@course.Name"
+                                 class="stripe-course-thumb"
+                                 width="52"
+                                 height="52" />
+                            <span class="stripe-pill-tag">Track #@course.Id</span>
+                        </div>
+
+                        <h2 class="stripe-heading-lg mb-2">@course.Name</h2>
+
+                        <p class="stripe-muted mb-3 flex-grow-1">@course.Description</p>
+
+                        <div class="stripe-instructor mb-3">
+                            <span class="stripe-instructor-dot" aria-hidden="true"></span>
+                            <span>Instructor: <strong>@course.Instructor</strong></span>
+                        </div>
+
+                        <div class="pt-3 mt-auto" style="border-top: 1px solid var(--color-hairline);">
+                            <div class="d-flex align-items-baseline mb-3">
+                                <span class="stripe-price-value tnum">@course.Price.ToString("F0")</span>
+                                <span class="stripe-price-currency">EGP</span>
+                            </div>
+
+                            <form asp-controller="Payments" asp-action="Checkout" method="post">
+                                <input type="hidden" name="courseId" value="@course.Id" />
+                                <button type="submit" class="btn-stripe-primary w-100">
+                                    Enroll Now
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>

@@ -1,0 +1,471 @@
+/* Stripe-inspired UI layer built on design-tokens.css */
+
+html {
+  font-size: 15px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-body-md);
+  font-weight: var(--font-weight-body-md);
+  line-height: var(--leading-body-md);
+  color: var(--color-ink);
+  background-color: var(--color-canvas);
+  font-feature-settings: "ss01";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+.tnum {
+  font-feature-settings: "tnum", "ss01";
+  font-variant-numeric: tabular-nums;
+}
+
+/* Typography roles */
+.stripe-display-xxl {
+  font-size: clamp(36px, 5vw, var(--text-display-xxl));
+  font-weight: var(--font-weight-display-xxl);
+  line-height: var(--leading-display-xxl);
+  letter-spacing: var(--tracking-display-xxl);
+  color: var(--color-ink);
+}
+
+.stripe-display-xl {
+  font-size: clamp(32px, 4vw, var(--text-display-xl));
+  font-weight: var(--font-weight-display-xl);
+  line-height: var(--leading-display-xl);
+  letter-spacing: var(--tracking-display-xl);
+  color: var(--color-ink);
+}
+
+.stripe-display-lg {
+  font-size: clamp(26px, 3vw, var(--text-display-lg));
+  font-weight: var(--font-weight-display-lg);
+  line-height: var(--leading-display-lg);
+  letter-spacing: var(--tracking-display-lg);
+  color: var(--color-ink);
+}
+
+.stripe-display-md {
+  font-size: var(--text-display-md);
+  font-weight: var(--font-weight-display-md);
+  line-height: var(--leading-display-md);
+  letter-spacing: var(--tracking-display-md);
+  color: var(--color-ink);
+}
+
+.stripe-heading-lg {
+  font-size: var(--text-heading-lg);
+  font-weight: var(--font-weight-heading-lg);
+  line-height: var(--leading-heading-lg);
+  letter-spacing: var(--tracking-heading-lg);
+  color: var(--color-ink);
+}
+
+.stripe-lead {
+  font-size: var(--text-body-lg);
+  font-weight: var(--font-weight-body-lg);
+  line-height: var(--leading-body-lg);
+  color: var(--color-ink-secondary);
+}
+
+.stripe-muted {
+  color: var(--color-ink-mute);
+}
+
+/* Container */
+.stripe-container {
+  max-width: 1160px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--spacing-xl);
+  padding-right: var(--spacing-xl);
+}
+
+/* Navigation */
+.stripe-navbar {
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-hairline);
+  padding: var(--spacing-md) 0;
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+}
+
+.stripe-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-size: var(--text-heading-sm);
+  font-weight: 500;
+  letter-spacing: -0.3px;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.stripe-brand:hover {
+  color: var(--color-ink);
+}
+
+.stripe-brand-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-magenta) 100%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-on-primary);
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: var(--shadow-level-1);
+}
+
+.stripe-nav-link {
+  color: var(--color-ink-mute-2);
+  font-size: var(--text-body-md);
+  font-weight: 400;
+  padding: var(--spacing-sm) var(--spacing-md) !important;
+  border-radius: var(--radius-pill);
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.stripe-nav-link:hover,
+.stripe-nav-link.active {
+  color: var(--color-ink);
+  background-color: var(--color-canvas-soft);
+}
+
+/* Pill Buttons */
+.btn-stripe-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: var(--text-button-md);
+  font-weight: var(--font-weight-button-md);
+  line-height: var(--leading-button-md);
+  padding: 10px 20px;
+  min-height: 40px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-stripe-primary:hover {
+  background-color: var(--color-primary-deep);
+  color: var(--color-on-primary);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-level-1);
+}
+
+.btn-stripe-primary:active {
+  background-color: var(--color-primary-press);
+  transform: translateY(0);
+}
+
+.btn-stripe-primary:focus-visible,
+.btn-stripe-secondary:focus-visible,
+.btn-stripe-dark:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-canvas), 0 0 0 4px var(--color-primary);
+}
+
+.btn-stripe-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  background-color: var(--color-canvas);
+  color: var(--color-primary);
+  font-size: var(--text-button-md);
+  font-weight: var(--font-weight-button-md);
+  line-height: var(--leading-button-md);
+  padding: 10px 20px;
+  min-height: 40px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-hairline);
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-stripe-secondary:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary-deep);
+  background-color: var(--color-canvas-soft);
+}
+
+.btn-stripe-sm {
+  font-size: var(--text-button-sm);
+  padding: 8px 16px;
+  min-height: 36px;
+}
+
+/* Signature Stripe Gradient Mesh Hero */
+.stripe-mesh-hero {
+  position: relative;
+  overflow: hidden;
+  padding: var(--spacing-huge) 0 80px;
+  background-color: var(--color-canvas);
+  background-image:
+    radial-gradient(at 14% 18%, rgba(245, 233, 212, 0.95) 0px, transparent 52%),
+    radial-gradient(at 82% 12%, rgba(83, 58, 253, 0.34) 0px, transparent 48%),
+    radial-gradient(at 52% 28%, rgba(249, 107, 238, 0.28) 0px, transparent 50%),
+    radial-gradient(at 90% 58%, rgba(234, 34, 97, 0.22) 0px, transparent 46%),
+    radial-gradient(at 24% 68%, rgba(185, 185, 249, 0.45) 0px, transparent 52%),
+    linear-gradient(180deg, rgba(246, 249, 252, 0.9) 0%, #ffffff 100%);
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.stripe-subhero {
+  position: relative;
+  overflow: hidden;
+  padding: 48px 0 40px;
+  background-color: var(--color-canvas-soft);
+  background-image:
+    radial-gradient(at 88% 10%, rgba(83, 58, 253, 0.14) 0px, transparent 50%),
+    radial-gradient(at 12% 20%, rgba(245, 233, 212, 0.65) 0px, transparent 50%);
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+/* Surface Bands */
+.stripe-band-soft {
+  background-color: var(--color-canvas-soft);
+  border-top: 1px solid var(--color-hairline);
+  border-bottom: 1px solid var(--color-hairline);
+  padding: var(--spacing-huge) 0;
+}
+
+.stripe-band-white {
+  background-color: var(--color-canvas);
+  padding: var(--spacing-huge) 0;
+}
+
+/* Cards */
+.stripe-card {
+  background-color: var(--color-canvas);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-xxl);
+  box-shadow: var(--shadow-level-1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.stripe-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-level-2);
+  border-color: var(--color-hairline-input);
+}
+
+.stripe-card-featured {
+  background-color: var(--color-brand-dark-900);
+  color: var(--color-on-primary);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-xxl);
+  box-shadow: var(--shadow-level-2);
+}
+
+.stripe-card-featured .stripe-muted {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.stripe-card-cream {
+  background-color: var(--color-canvas-cream);
+  color: var(--color-ink);
+  border: 1px solid rgba(155, 104, 41, 0.16);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-xxl);
+}
+
+/* Composited Dashboard / Checkout Mockup */
+.stripe-dashboard-mockup {
+  background-color: var(--color-canvas);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-level-2);
+  overflow: hidden;
+}
+
+.stripe-mockup-header {
+  background-color: var(--color-brand-dark-900);
+  color: var(--color-on-primary);
+  padding: var(--spacing-md) var(--spacing-xl);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--text-caption);
+}
+
+.stripe-mockup-dots {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.stripe-mockup-dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: var(--radius-pill);
+  display: inline-block;
+}
+
+.stripe-mockup-body {
+  padding: var(--spacing-xl);
+}
+
+.stripe-mockup-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-md) 0;
+  border-bottom: 1px solid var(--color-hairline);
+  font-size: var(--text-body-tabular);
+}
+
+.stripe-mockup-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+/* Pills & Tags */
+.stripe-pill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: rgba(185, 185, 249, 0.35);
+  color: var(--color-primary-deep);
+  font-size: var(--text-micro-cap);
+  font-weight: var(--font-weight-micro-cap);
+  line-height: var(--leading-micro-cap);
+  letter-spacing: var(--tracking-micro-cap);
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.stripe-pill-tag-dark {
+  background-color: rgba(185, 185, 249, 0.18);
+  color: var(--color-primary-bg-subdued-hover);
+}
+
+/* Inputs & Alerts */
+.stripe-input {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-size: var(--text-body-md);
+  padding: var(--spacing-sm) var(--spacing-md);
+  min-height: 40px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-hairline-input);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.stripe-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(83, 58, 253, 0.15);
+}
+
+.stripe-alert-error {
+  background-color: rgba(234, 34, 97, 0.06);
+  border: 1px solid rgba(234, 34, 97, 0.28);
+  border-left: 4px solid var(--color-ruby);
+  color: var(--color-ink);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-lg) var(--spacing-xl);
+}
+
+/* Course Grid Pricing */
+.stripe-course-thumb {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+  border: 1px solid var(--color-hairline);
+  background-color: var(--color-canvas-soft);
+  box-shadow: var(--shadow-level-1);
+  flex-shrink: 0;
+}
+
+.stripe-instructor {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-caption);
+  color: var(--color-ink-secondary);
+  font-weight: 400;
+}
+
+.stripe-instructor-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-primary);
+  display: inline-block;
+}
+
+.stripe-price-value {
+  font-size: 32px;
+  font-weight: 400;
+  letter-spacing: -0.64px;
+  color: var(--color-ink);
+}
+
+.stripe-price-currency {
+  font-size: var(--text-caption);
+  font-weight: 500;
+  color: var(--color-ink-mute);
+  letter-spacing: 0.2px;
+  margin-left: 4px;
+}
+
+/* Footer */
+.stripe-footer {
+  background-color: var(--color-canvas);
+  border-top: 1px solid var(--color-hairline);
+  color: var(--color-ink-mute);
+  font-size: var(--text-caption);
+  padding: 48px 0 32px;
+}
+
+.stripe-footer a {
+  color: var(--color-ink-mute);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.stripe-footer a:hover {
+  color: var(--color-primary);
+}
+
+@media (max-width: 767.98px) {
+  .stripe-mesh-hero {
+    padding: 40px 0 48px;
+  }
+
+  .stripe-band-soft,
+  .stripe-band-white {
+    padding: 40px 0;
+  }
+
+  .btn-stripe-primary,
+  .btn-stripe-secondary {
+    min-height: 44px;
+  }
+}
